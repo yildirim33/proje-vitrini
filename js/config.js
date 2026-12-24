@@ -18,10 +18,10 @@ export const CONFIG = {
   SITE_NAME: 'ProjeVitrini',
 
   // Supabase proje adresi
-  SUPABASE_URL: 'https://PROJE-ID.supabase.co',
+  SUPABASE_URL: 'https://lccoxnitvbnfxxvwqtau.supabase.co',
 
   // Supabase publishable (anon) anahtarı
-  SUPABASE_KEY: 'BURAYA-PUBLISHABLE-KEY',
+  SUPABASE_KEY: 'sb_publishable_IxiJNn926qiw8b60Hwzwhw_QaqZz32n',
 
   // Dosyaların yükleneceği depolama alanı (SQL dosyasıyla aynı olmalı)
   BUCKET: 'project-files',
