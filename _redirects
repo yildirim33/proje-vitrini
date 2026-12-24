@@ -1,0 +1,3 @@
+# Netlify yönlendirmeleri
+# siteadi.com/p/proje-adi  ->  proje.html sayfasını açar (adres çubuğu değişmez)
+/p/*    /proje.html    200

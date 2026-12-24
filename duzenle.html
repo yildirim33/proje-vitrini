@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeyi düzenle — ProjeVitrini</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="logo"><span class="logo-mark" aria-hidden="true"></span><span data-site-name>ProjeVitrini</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
+      <nav id="site-nav" class="site-nav" aria-label="Ana menü">
+        <a href="/#projeler" class="nav-link">Projeler</a>
+        <span id="nav-auth" class="nav-auth"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" class="page">
+    <div class="wrap wrap-form">
+      <p><a class="back-link" href="/panel.html">Projelerime dön</a></p>
+      <h1 class="page-title" id="form-title">Yeni proje</h1>
+      <p class="muted lead-small">Yıldızlı alanlar zorunlu, diğerlerini sonra da doldurabilirsin. Boş bıraktığın bölümler proje sayfasında görünmez.</p>
+
+      <div id="demo-note" class="notice" hidden>
+        Demo modundasın. Formu inceleyebilirsin ama kaydetmek için js/config.js dosyasına Supabase bilgilerini girmen gerekiyor.
+      </div>
+
+      <form id="project-form" class="form form-wide" novalidate>
+        <fieldset class="fieldset">
+          <legend>Temel bilgiler</legend>
+
+          <label class="field">
+            <span class="field-label">Proje adı *</span>
+            <input name="title" type="text" required maxlength="120" placeholder="Örn. Akıllı Sulama İstasyonu">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Tek cümlelik özet *</span>
+            <textarea name="tagline" rows="2" required maxlength="200" placeholder="Projen ne yapıyor, kimin işine yarıyor?"></textarea>
+            <span class="field-hint">Jürinin ilk okuduğu cümle bu. En fazla 200 karakter. <span id="tagline-count"></span></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Proje linki *</span>
+            <span class="slug-input">
+              <span class="slug-prefix" id="slug-prefix">siteadi.com/p/</span>
+              <input name="slug" type="text" required maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" spellcheck="false">
+            </span>
+            <span class="field-hint">Proje adından otomatik oluşur. Sadece küçük harf, rakam ve tire. Başvurulara gönderdikten sonra değiştirme; eski link çalışmaz.</span>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Kategori</span>
+              <select name="category" id="category-select"></select>
+            </label>
+            <label class="field">
+              <span class="field-label">Aşama</span>
+              <select name="status" id="status-select"></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Ekip</legend>
+          <label class="field">
+            <span class="field-label">Takım adı</span>
+            <input name="team_name" type="text" maxlength="80">
+          </label>
+          <label class="field">
+            <span class="field-label">Ekip üyeleri</span>
+            <textarea name="team_members" rows="4" maxlength="2000" placeholder="Her satıra bir kişi&#10;Elif Yıldız - Donanım tasarımı&#10;Mert Kaya - Yazılım&#10;Danışman: Dr. Ahmet Demir"></textarea>
+            <span class="field-hint">Her satıra bir kişi yaz. Görevini tireden sonra ekleyebilirsin.</span>
+          </label>
+          <label class="field">
+            <span class="field-label">İletişim e-postası</span>
+            <input name="contact_email" type="email" maxlength="120" placeholder="takim@ornek.com">
+            <span class="field-hint">Proje sayfasında jürinin size ulaşması için görünür.</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Projeyi anlat</legend>
+          <label class="field">
+            <span class="field-label">Amaç ve çözdüğü problem</span>
+            <textarea name="purpose" rows="5" maxlength="6000" placeholder="Hangi sorunu gördünüz? Bu sorun kimi, nasıl etkiliyor?"></textarea>
+          </label>
+          <label class="field">
+            <span class="field-label">Proje ne yapıyor, nasıl çalışıyor?</span>
+            <textarea name="description" rows="6" maxlength="10000" placeholder="Çözümünüzü ve çalışma mantığını anlatın."></textarea>
+          </label>
+          <label class="field">
+            <span class="field-label">Şu ana kadar neler yaptınız?</span>
+            <textarea name="work_done" rows="6" maxlength="10000" placeholder="Prototip, testler, ölçüm sonuçları, kullanıcı geri bildirimleri…"></textarea>
+            <span class="field-hint">Mümkünse sayı ver: kaç gün test ettiniz, ne kadar iyileşme oldu?</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Katıldığınız yarışmalar ve başarılar</span>
+            <textarea name="achievements" rows="3" maxlength="3000" placeholder="Her satıra bir tane&#10;TEKNOFEST 2026 - finalist"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Teknolojiler ve bağlantılar</legend>
+          <label class="field">
+            <span class="field-label">Kullanılan teknolojiler</span>
+            <input name="technologies" type="text" maxlength="400" placeholder="Python, ESP32, React, OpenCV">
+            <span class="field-hint">Virgülle ayır.</span>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">GitHub / kaynak kod</span>
+              <input name="github_url" type="url" maxlength="300" placeholder="https://github.com/...">
+            </label>
+            <label class="field">
+              <span class="field-label">Canlı demo</span>
+              <input name="demo_url" type="url" maxlength="300" placeholder="https://...">
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">Tanıtım videosu (YouTube)</span>
+            <input name="video_url" type="url" maxlength="300" placeholder="https://www.youtube.com/watch?v=...">
+            <span class="field-hint">YouTube linki yapıştır, video proje sayfasında oynatılır. Videoyu "liste dışı" yüklersen sadece linki olanlar görür.</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Fotoğraflar</legend>
+          <p class="field-hint">İlk fotoğraf kapak olur. JPG, PNG ya da WEBP, her biri en fazla 5 MB, toplam en fazla 12 fotoğraf.</p>
+          <div id="image-list" class="image-list"></div>
+          <label class="upload">
+            <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+            <span class="btn btn-ghost">Fotoğraf yükle</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Raporlar ve dokümanlar</legend>
+          <p class="field-hint">Proje raporu, sunum ya da teknik çizim. PDF, DOCX ya da PPTX, her biri en fazla 20 MB.</p>
+          <ul id="file-list" class="file-list"></ul>
+          <label class="upload">
+            <input id="file-input" type="file" accept=".pdf,.docx,.pptx,application/pdf" multiple>
+            <span class="btn btn-ghost">Dosya yükle</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Yayın</legend>
+          <label class="check">
+            <input name="is_published" type="checkbox">
+            <span>
+              <strong>Projeyi yayınla</strong>
+              <span class="field-hint">Yayındaki projeler ana sayfada listelenir ve linki olan herkes açabilir. Taslağı sadece sen görürsün.</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <p class="form-error" role="alert" hidden></p>
+
+        <div class="save-bar">
+          <span id="save-status" class="muted small" aria-live="polite"></span>
+          <a id="view-link" class="btn btn-ghost" href="#" hidden>Sayfayı aç</a>
+          <button class="btn" type="submit" id="save-button">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year></span> <span data-site-name>ProjeVitrini</span></span>
+      <a href="/">Ana sayfa</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/duzenle.js"></script>
+</body>
+</html>

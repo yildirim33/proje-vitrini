@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjeVitrini — Projen için tek link</title>
+  <meta name="description" content="Ekibinin projesini fotoğrafları, amacı ve raporlarıyla tek sayfada topla. Yarışma ve hackathon başvurularında jüriye tek bir link gönder.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="logo"><span class="logo-mark" aria-hidden="true"></span><span data-site-name>ProjeVitrini</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
+      <nav id="site-nav" class="site-nav" aria-label="Ana menü">
+        <a href="/#projeler" class="nav-link">Projeler</a>
+        <span id="nav-auth" class="nav-auth"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="hero-title">Bir proje,<br>tek link.</h1>
+
+        <div class="link-demo" aria-label="Örnek proje linki">
+          <span class="link-demo-url"><span id="hero-host">siteadi.com</span>/p/<span class="link-demo-slug" id="hero-slug">akilli-sulama-istasyonu</span></span>
+          <a class="btn btn-ink" id="hero-open" href="/proje.html?p=akilli-sulama-istasyonu">Örnek sayfayı aç</a>
+        </div>
+
+        <p class="hero-lead">
+          Ekibinle projenizi bir kez yükleyin: amacı, fotoğrafları, ne yaptığınızı ve raporlarınızı.
+          Yarışma ya da hackathon başvuru formunda bu linki paylaşın; jüri her şeyi tek sayfada görsün.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="/panel.html">Projeni ekle</a>
+          <a class="btn btn-ghost" href="#projeler">Projelere göz at</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" aria-labelledby="nasil-baslik">
+      <div class="wrap">
+        <h2 id="nasil-baslik" class="section-title">Nasıl çalışır</h2>
+        <ol class="step-list">
+          <li>
+            <h3>Hesap aç</h3>
+            <p>E-posta ve şifreyle bir dakikada kaydol. Ekip için tek hesap yeterli.</p>
+          </li>
+          <li>
+            <h3>Projeyi doldur</h3>
+            <p>Amaç, yapılanlar, ekip, fotoğraflar, video ve PDF raporlar. İstediğin zaman güncelle.</p>
+          </li>
+          <li>
+            <h3>Linki başvuruya yapıştır</h3>
+            <p>Her projenin kendine ait adresi var. Jüri tek tıkla açar, istersen PDF olarak kaydeder.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="projeler" class="projects" aria-labelledby="projeler-baslik">
+      <div class="wrap">
+        <div class="projects-head">
+          <h2 id="projeler-baslik" class="section-title">Projeler</h2>
+          <label class="search">
+            <span class="visually-hidden">Projelerde ara</span>
+            <input id="search" type="search" placeholder="Proje, ekip ya da teknoloji ara" autocomplete="off">
+          </label>
+        </div>
+        <div id="category-filter" class="chips" role="group" aria-label="Kategoriye göre filtrele"></div>
+        <p id="project-count" class="muted small" aria-live="polite"></p>
+        <div id="project-grid" class="project-grid">
+          <p class="muted">Projeler yükleniyor…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year></span> <span data-site-name>ProjeVitrini</span></span>
+      <a href="/giris.html">Ekip girişi</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/index.js"></script>
+</body>
+</html>

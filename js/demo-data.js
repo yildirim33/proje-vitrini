@@ -1,0 +1,83 @@
+// Supabase ayarları yapılmadan önce sitenin nasıl görüneceğini göstermek için örnek projeler.
+// Gerçek veritabanı bağlandığında bu dosya kullanılmaz.
+export const DEMO_PROJECTS = [
+  {
+    id: 'demo-1',
+    slug: 'akilli-sulama-istasyonu',
+    title: 'Akıllı Sulama İstasyonu',
+    tagline: 'Toprak nemini ölçüp sadece gerektiğinde sulayan, güneş enerjisiyle çalışan düşük maliyetli bir istasyon.',
+    team_name: 'Damla Takımı',
+    team_members: 'Elif Yıldız - Donanım ve devre tasarımı\nMert Kaya - Gömülü yazılım\nZeynep Arslan - Mobil uygulama\nDanışman: Dr. Öğr. Üyesi Ahmet Demir',
+    category: 'Donanım ve elektronik',
+    status: 'Prototip',
+    purpose:
+      'Küçük ölçekli çiftçiler sulamayı genellikle saate bakarak yapıyor. Bu da hem su israfına hem de bitkinin ihtiyacı olduğu anda sulanamamasına yol açıyor.\n\nAmacımız, bir tarlaya ya da seraya kolayca kurulabilen ve suyu yalnızca toprak gerçekten kuruduğunda veren bir sistem geliştirmek.',
+    description:
+      'İstasyon, toprağa yerleştirilen kapasitif nem sensörlerinden her 10 dakikada bir ölçüm alır. Nem eşik değerin altına düştüğünde selenoid vanayı açar ve hedef neme ulaşınca kapatır.\n\nÖlçümler LoRa ile tarladaki ağ geçidine, oradan da mobil uygulamaya gönderilir. Çiftçi uygulamadan geçmiş sulamaları ve harcanan suyu görebilir.',
+    work_done:
+      'Sensör kalibrasyonu için üç farklı toprak tipinde iki hafta ölçüm yaptık.\nİlk prototipi okulun serasında 30 gün çalıştırdık; saatli sulamaya göre yaklaşık %35 daha az su harcandı.\nDevre kartını KiCad ile tasarlayıp ürettirdik.\nŞu anda pil ömrünü uzatmak için uyku modları üzerinde çalışıyoruz.',
+    achievements: 'Üniversite Proje Pazarı 2026 – birincilik\nTEKNOFEST Tarım Teknolojileri – ön değerlendirmeyi geçti',
+    technologies: 'ESP32, LoRa, KiCad, C++, Flutter, Firebase',
+    github_url: 'https://github.com/',
+    demo_url: '',
+    video_url: '',
+    contact_email: 'damla.takimi@example.com',
+    images: [],
+    files: [
+      { name: 'Proje ön tasarım raporu.pdf', url: '', size: 2411724 },
+      { name: 'Sera deneyi ölçüm sonuçları.pdf', url: '', size: 845312 },
+    ],
+    is_published: true,
+    updated_at: '2026-12-10T10:00:00Z',
+  },
+  {
+    id: 'demo-2',
+    slug: 'sesle-not-alan-ders-asistani',
+    title: 'Sesle Not Alan Ders Asistanı',
+    tagline: 'Dersi dinleyip konu başlıklarına ayrılmış özet notlar ve tekrar soruları çıkaran bir yapay zekâ asistanı.',
+    team_name: 'NotAI',
+    team_members: 'Can Öztürk - Konuşma tanıma\nAyşe Şahin - Arayüz tasarımı\nBurak Çelik - Arka uç',
+    category: 'Yapay zekâ',
+    status: 'Geliştiriliyor',
+    purpose:
+      'Öğrenciler derste hem dinleyip hem not almakta zorlanıyor. İşitme engelli öğrenciler için de canlı altyazı çoğu derste yok.',
+    description:
+      'Uygulama ders sesini telefonda kaydeder, Türkçe konuşma tanıma modeliyle metne çevirir ve metni konu başlıklarına böler. Her başlık için kısa bir özet ve üç tekrar sorusu üretir.',
+    work_done:
+      '40 saatlik ders kaydıyla modeli Türkçe akademik terimlere uyarladık.\nKelime hata oranını %18’den %9’a düşürdük.\nİlk sürümü 25 öğrenciyle iki hafta test ettik.',
+    achievements: '',
+    technologies: 'Python, Whisper, FastAPI, React Native',
+    github_url: '',
+    demo_url: '',
+    video_url: '',
+    contact_email: 'notai@example.com',
+    images: [],
+    files: [],
+    is_published: true,
+    updated_at: '2026-11-28T10:00:00Z',
+  },
+  {
+    id: 'demo-3',
+    slug: 'kampus-atik-haritasi',
+    title: 'Kampüs Atık Haritası',
+    tagline: 'Kampüsteki geri dönüşüm kutularının doluluk durumunu canlı gösteren harita ve toplama rotası planlayıcısı.',
+    team_name: 'Yeşil Rota',
+    team_members: 'Selin Aydın\nOğuz Polat\nİrem Koç',
+    category: 'Çevre ve enerji',
+    status: 'Tamamlandı',
+    purpose: 'Toplama ekipleri kutuları sabit bir rotayla boşaltıyor; bazı kutular taşarken bazıları boş geziliyor.',
+    description:
+      'Kutulara takılan ultrasonik sensörler doluluk oranını ölçer. Web haritası kutuları renkle gösterir ve toplama ekibine en kısa rotayı önerir.',
+    work_done: '12 kutuya sensör taktık ve üç ay boyunca veri topladık.\nToplama turu süresi ortalama 40 dakikadan 26 dakikaya indi.',
+    achievements: 'Sıfır Atık Hackathonu 2026 – jüri özel ödülü',
+    technologies: 'Arduino, HC-SR04, Node.js, Leaflet, PostgreSQL',
+    github_url: '',
+    demo_url: '',
+    video_url: '',
+    contact_email: '',
+    images: [],
+    files: [],
+    is_published: true,
+    updated_at: '2026-10-15T10:00:00Z',
+  },
+];
